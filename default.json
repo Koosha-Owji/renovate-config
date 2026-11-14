@@ -44,6 +44,13 @@
       "automerge": true
     },
     {
+      "description": "matchFileNames matches if any of a package's lockfiles match, so turn auto-merge back off when a package.json also has an npm, Yarn or Bun lockfile: that maintenance PR would refresh it too",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "matchFileNames": ["**/package-lock.json", "package-lock.json", "**/npm-shrinkwrap.json", "npm-shrinkwrap.json", "**/yarn.lock", "yarn.lock", "**/bun.lock", "bun.lock", "**/bun.lockb", "bun.lockb"],
+      "automerge": false
+    },
+    {
       "description": "0.x packages can break on a minor bump: separate PRs, a human merges them",
       "matchManagers": ["npm"],
       "matchCurrentVersion": "/^v?0\\./",
