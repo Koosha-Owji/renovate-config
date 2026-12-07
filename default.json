@@ -1,9 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Kinde org-wide Renovate preset: auto-merge stable non-major updates once CI and the AI dependency-risk check pass; majors need approval in the Dependency Dashboard.",
+  "description": "Kinde org-wide Renovate preset: auto-merge stable non-major npm/pnpm and GitHub Actions updates once CI and the AI dependency-risk check pass; other managers and majors need a human.",
   "extends": [
     "config:recommended",
-    ":automergeStableNonMajor",
     ":dependencyDashboard",
     ":semanticCommits",
     "helpers:pinGitHubActionDigests",
@@ -20,7 +19,6 @@
   "rangeStrategy": "auto",
   "lockFileMaintenance": {
     "enabled": true,
-    "automerge": true,
     "schedule": ["before 6am on monday"]
   },
   "vulnerabilityAlerts": {
@@ -37,6 +35,20 @@
       "groupName": "all non-major dependencies",
       "groupSlug": "all-minor-patch",
       "automerge": true
+    },
+    {
+      "description": "Auto-merge lockfile maintenance only for pnpm-lock.yaml, the only lockfile the dependency-risk check can review (the npm manager also covers package-lock.json and yarn.lock)",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "matchFileNames": ["pnpm-lock.yaml", "**/pnpm-lock.yaml"],
+      "automerge": true
+    },
+    {
+      "description": "matchFileNames matches if any of a package's lockfiles match, so turn auto-merge back off when a package.json also has an npm, Yarn or Bun lockfile: that maintenance PR would refresh it too",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "matchFileNames": ["**/package-lock.json", "package-lock.json", "**/npm-shrinkwrap.json", "npm-shrinkwrap.json", "**/yarn.lock", "yarn.lock", "**/bun.lock", "bun.lock", "**/bun.lockb", "bun.lockb"],
+      "automerge": false
     },
     {
       "description": "0.x packages can break on a minor bump: separate PRs, a human merges them",
