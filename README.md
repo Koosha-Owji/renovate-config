@@ -19,7 +19,7 @@ Repo-specific overrides go after the `extends` line, for example `"automerge": f
 
 | Update | Behaviour |
 | --- | --- |
-| Stable minor / patch / digest (npm, pnpm, GitHub Actions) | Grouped into one weekly PR. Auto-merged once CI **and** the `dependency-risk` check pass. |
+| Stable minor / patch / digest (npm, pnpm, GitHub Actions) | One PR per dependency, raised weekly. Auto-merged once CI **and** the `dependency-risk` check pass. |
 | Any `0.x` package | Separate PR, never auto-merged (a minor bump can be breaking). |
 | Other managers (Dockerfiles, Go modules, ...) | Normal PRs, never auto-merged. The `dependency-risk` check can only review npm/pnpm and GitHub Actions changes. |
 | Major | Waits for approval in the Dependency Dashboard issue, never auto-merged. |

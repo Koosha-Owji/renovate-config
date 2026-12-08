@@ -28,12 +28,10 @@
   },
   "packageRules": [
     {
-      "description": "Group stable non-major npm/pnpm and GitHub Actions updates into one weekly PR and auto-merge it once all required checks pass",
+      "description": "Auto-merge stable non-major npm/pnpm and GitHub Actions updates once all required checks pass. One PR per dependency",
       "matchManagers": ["npm", "github-actions"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "matchCurrentVersion": "!/^v?0\\./",
-      "groupName": "all non-major dependencies",
-      "groupSlug": "all-minor-patch",
       "automerge": true
     },
     {
