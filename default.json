@@ -11,6 +11,7 @@
   "timezone": "Europe/London",
   "platformAutomerge": true,
   "automergeType": "pr",
+  "rebaseWhen": "conflicted",
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
   "prConcurrentLimit": 10,
